@@ -15,7 +15,7 @@ where $c_j$ are the `charges` and `v_j` are the `dipvecs`.
 
 - `targets::Matrix{T}`: `3 x n` matrix of target points.
 - `sources::Matrix{T}`: `3 x m` matrix of source points.
-- `charges::Vector{T}`: vector of `n` charges.
+- `charges::Vector{T}`: vector of `m` charges.
 - `dipvecs::Matrix{T}`: `3 x m` matrix of dipole vectors.
 - `grad::Bool`: if `true`, the gradient is computed instead
 - `kwargs...`: additional keyword arguments passed to [`assemble_ifgf`](@ref)
@@ -106,7 +106,7 @@ function laplace3d(L::IFGFOp; charges = nothing, dipvecs = nothing, grad = false
         error("either charges or dipvecs should be provided")
     m, n = size(L)
     T = isnothing(charges) ? eltype(dipvecs) : eltype(charges)
-    out = grad ? zeros(T, 3, m) : zeros(T, n)
+    out = grad ? zeros(T, 3, m) : zeros(T, m)
     return laplace3d!(out, L; charges, dipvecs, grad)
 end
 
