@@ -18,7 +18,7 @@ stresslet orientations.
 
 - `targets::Matrix{T}`: `3 x n` matrix of target points.
 - `sources::Matrix{T}`: `3 x m` matrix of source points.
-- `stoklet::Matrix{T}`: `3 × n` matrix of stokeslets
+- `stoklet::Matrix{T}`: `3 × m` matrix of stokeslets
 - `strslet::Matrix{T}`: `6 x m` matrix of stresslet densities (indices `1:3`)
   and orientations (indices `4:6`)
 - `grad::Bool`: if `true`, the gradient is computed instead
@@ -98,7 +98,7 @@ function stokes3d(L::IFGFOp; stoklet = nothing, strslet = nothing, grad = false)
         error("either stoklet or strslet should be provided")
     m, n = size(L)
     T = isnothing(stoklet) ? eltype(strslet) : eltype(stoklet)
-    out = grad ? zeros(T, 3, 3, m) : zeros(T, 3, n)
+    out = grad ? zeros(T, 3, 3, m) : zeros(T, 3, m)
     return stokes3d!(out, L; stoklet, strslet, grad)
 end
 
